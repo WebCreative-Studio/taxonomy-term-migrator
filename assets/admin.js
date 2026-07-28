@@ -54,6 +54,24 @@
 		return $('<div/>').text(text).html();
 	}
 
+
+	function initTaxonomySelects() {
+		$('.ttm-taxonomy-select').each(function () {
+			var $select = $(this);
+			var options = {
+				width: '560px',
+				placeholder: $select.data('placeholder') || '',
+				allowClear: false
+			};
+
+			if ($.fn.selectWoo) {
+				$select.selectWoo(options);
+			} else if ($.fn.select2) {
+				$select.select2(options);
+			}
+		});
+	}
+
 	function ajaxRequest(action, extraData) {
 		var data = getFormData();
 		data.action = action;
@@ -652,6 +670,7 @@
 
 	// Resume UI if migration was interrupted.
 	$(function () {
+		initTaxonomySelects();
 		ajaxRequest('ttm_get_state')
 			.done(function (response) {
 				if (response.success && response.data.running) {

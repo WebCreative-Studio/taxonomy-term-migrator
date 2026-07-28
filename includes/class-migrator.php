@@ -54,7 +54,12 @@ class TTM_Migrator {
 				: $taxonomy->name;
 		}
 
-		ksort( $taxonomies );
+		uasort(
+			$taxonomies,
+			static function ( $left, $right ) {
+				return strnatcasecmp( $left, $right );
+			}
+		);
 
 		return $taxonomies;
 	}

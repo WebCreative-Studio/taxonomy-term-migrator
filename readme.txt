@@ -4,7 +4,7 @@ Tags: woocommerce, taxonomy, attributes, migration
 Requires at least: 6.0
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,11 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 3. Откройте WooCommerce -> Taxonomy Migrator или ссылку Settings в списке плагинов.
 
 == Changelog ==
+
+= 1.0.3 =
+* Добавлен поиск таксономий в полях выбора донора и цели миграции.
+* Таксономии сортируются в естественном алфавитном порядке.
+* Улучшена обработка настроек миграции.
 
 = 1.0.0 =
 * Initial WCS release.

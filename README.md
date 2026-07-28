@@ -9,11 +9,12 @@ Update the version in:
 - `taxonomy-term-migrator.php`
 - `TTM_VERSION`
 - `readme.txt` stable tag and changelog
+- `readme.txt` stable tag and changelog
 
 Then push to `main`. GitHub Actions builds `taxonomy-term-migrator.zip`, publishes GitHub release assets, and deploys:
 
 - `https://web-creative.studio/wcs-plugins-update/taxonomy-term-migrator/taxonomy-term-migrator.zip`
-- `https://web-creative.studio/wcs-plugins-update/taxonomy-term-migrator/metadata.json`
+- `https://web-creative.studio/wcs-plugins-update/taxonomy-term-migrator/update-info.json`
 
 Required repository secrets:
 

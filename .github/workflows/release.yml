@@ -66,14 +66,14 @@ jobs:
             ./ "$PLUGIN_SLUG/"
           zip -r "dist/$PLUGIN_SLUG.zip" "$PLUGIN_SLUG"
 
-      - name: Create metadata
+      - name: Create update metadata
         run: |
           DOWNLOAD_BASE="${{ secrets.UPDATE_SERVER_PUBLIC_BASE_URL }}"
           if [ -z "$DOWNLOAD_BASE" ]; then
             DOWNLOAD_BASE="https://web-creative.studio/wcs-plugins-update"
           fi
 
-          cat > dist/metadata.json <<JSON
+          cat > dist/update-info.json <<JSON
           {
             "slug": "$PLUGIN_SLUG",
             "name": "Taxonomy Term Migrator for WooCommerce",
@@ -96,12 +96,12 @@ jobs:
           if gh release view "${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
             gh release upload "${{ steps.version.outputs.tag }}" \
               "dist/$PLUGIN_SLUG.zip" \
-              "dist/metadata.json" \
+              "dist/update-info.json" \
               --clobber
           else
             gh release create "${{ steps.version.outputs.tag }}" \
               "dist/$PLUGIN_SLUG.zip" \
-              "dist/metadata.json" \
+              "dist/update-info.json" \
               --target "$GITHUB_SHA" \
               --title "${{ steps.version.outputs.tag }}" \
               --notes "Release ${{ steps.version.outputs.tag }}"
@@ -128,4 +128,4 @@ jobs:
           REMOTE_DIR="$REMOTE_BASE/$PLUGIN_SLUG"
           sshpass -e ssh -o StrictHostKeyChecking=yes "$UPDATE_SERVER_USER@$UPDATE_SERVER_HOST" "mkdir -p '$REMOTE_DIR'"
           sshpass -e scp -o StrictHostKeyChecking=yes "dist/$PLUGIN_SLUG.zip" "$UPDATE_SERVER_USER@$UPDATE_SERVER_HOST:$REMOTE_DIR/$PLUGIN_SLUG.zip"
-          sshpass -e scp -o StrictHostKeyChecking=yes "dist/metadata.json" "$UPDATE_SERVER_USER@$UPDATE_SERVER_HOST:$REMOTE_DIR/metadata.json"
+          sshpass -e scp -o StrictHostKeyChecking=yes "dist/update-info.json" "$UPDATE_SERVER_USER@$UPDATE_SERVER_HOST:$REMOTE_DIR/update-info.json"

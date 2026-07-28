@@ -169,3 +169,10 @@
 .ttm-cleanup-report.is-error h3 {
 	color: #d63638;
 }
+
+.ttm-taxonomy-select,
+.ttm-wrap .select2-container,
+.ttm-wrap .selectWoo-container {
+	width: 560px !important;
+	max-width: 100%;
+}

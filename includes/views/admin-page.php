@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 					<label for="ttm-source"><?php esc_html_e( 'Донорская таксономия', 'taxonomy-term-migrator' ); ?></label>
 				</th>
 				<td>
-					<select id="ttm-source" name="source_taxonomy" <?php disabled( $running ); ?>>
+					<select id="ttm-source" name="source_taxonomy" class="ttm-taxonomy-select" data-placeholder="<?php esc_attr_e( 'Поиск атрибута...', 'taxonomy-term-migrator' ); ?>" <?php disabled( $running ); ?>>
 						<option value=""><?php esc_html_e( '— Выберите —', 'taxonomy-term-migrator' ); ?></option>
 						<?php foreach ( $taxonomies as $slug => $label ) : ?>
 							<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $settings['source_taxonomy'], $slug ); ?>>
@@ -39,7 +39,7 @@ defined( 'ABSPATH' ) || exit;
 					<label for="ttm-target"><?php esc_html_e( 'Целевая таксономия', 'taxonomy-term-migrator' ); ?></label>
 				</th>
 				<td>
-					<select id="ttm-target" name="target_taxonomy" <?php disabled( $running ); ?>>
+					<select id="ttm-target" name="target_taxonomy" class="ttm-taxonomy-select" data-placeholder="<?php esc_attr_e( 'Поиск атрибута...', 'taxonomy-term-migrator' ); ?>" <?php disabled( $running ); ?>>
 						<option value=""><?php esc_html_e( '— Выберите —', 'taxonomy-term-migrator' ); ?></option>
 						<?php foreach ( $taxonomies as $slug => $label ) : ?>
 							<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $settings['target_taxonomy'], $slug ); ?>>

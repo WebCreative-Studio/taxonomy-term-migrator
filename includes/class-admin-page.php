@@ -191,10 +191,26 @@ class TTM_Admin_Page {
 			TTM_VERSION
 		);
 
+		$script_dependencies = array( 'jquery' );
+
+		if ( wp_script_is( 'selectWoo', 'registered' ) ) {
+			wp_enqueue_script( 'selectWoo' );
+			$script_dependencies[] = 'selectWoo';
+		} elseif ( wp_script_is( 'select2', 'registered' ) ) {
+			wp_enqueue_script( 'select2' );
+			$script_dependencies[] = 'select2';
+		}
+
+		if ( wp_style_is( 'selectWoo', 'registered' ) ) {
+			wp_enqueue_style( 'selectWoo' );
+		} elseif ( wp_style_is( 'select2', 'registered' ) ) {
+			wp_enqueue_style( 'select2' );
+		}
+
 		wp_enqueue_script(
 			'ttm-admin',
 			TTM_PLUGIN_URL . 'assets/admin.js',
-			array( 'jquery' ),
+			$script_dependencies,
 			TTM_VERSION,
 			true
 		);
@@ -287,14 +303,14 @@ class TTM_Admin_Page {
 	private function get_options_from_request() {
 		return TTM_Migrator::parse_options(
 			array(
-				'create_missing_terms'      => isset( $_POST['create_missing_terms'] ),
-				'transfer_relations'        => isset( $_POST['transfer_relations'] ),
-				'remove_old_relations'      => isset( $_POST['remove_old_relations'] ),
-				'delete_empty_source_terms' => isset( $_POST['delete_empty_source_terms'] ),
-				'preserve_slug'             => isset( $_POST['preserve_slug'] ),
-				'enable_logging'            => isset( $_POST['enable_logging'] ),
-				'confirm_delete_terms'      => isset( $_POST['confirm_delete_terms'] ),
-				'cleanup_wc_attributes_after' => isset( $_POST['cleanup_wc_attributes_after'] ),
+				'create_missing_terms'      => ! empty( $_POST['create_missing_terms'] ),
+				'transfer_relations'        => ! empty( $_POST['transfer_relations'] ),
+				'remove_old_relations'      => ! empty( $_POST['remove_old_relations'] ),
+				'delete_empty_source_terms' => ! empty( $_POST['delete_empty_source_terms'] ),
+				'preserve_slug'             => ! empty( $_POST['preserve_slug'] ),
+				'enable_logging'            => ! empty( $_POST['enable_logging'] ),
+				'confirm_delete_terms'      => ! empty( $_POST['confirm_delete_terms'] ),
+				'cleanup_wc_attributes_after' => ! empty( $_POST['cleanup_wc_attributes_after'] ),
 				'batch_size'                => isset( $_POST['batch_size'] ) ? sanitize_text_field( wp_unslash( $_POST['batch_size'] ) ) : TTM_BATCH_DEFAULT,
 			)
 		);
