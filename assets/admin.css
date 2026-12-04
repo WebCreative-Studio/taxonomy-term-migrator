@@ -1,178 +1,71 @@
-.ttm-wrap .ttm-form {
-	max-width: 900px;
-}
+/* Taxonomy Term Migrator — дополнения к фирменному интерфейсу WCS (assets/admin/wcs-admin.css). */
 
-.ttm-wrap .ttm-checkboxes label {
-	display: inline-block;
-	margin: 0.25em 0;
+/* ---- Уведомление (#ttm-notice, классы ставит admin.js) ---- */
+.wcsui .ttm-notice {
+	display: flex; align-items: center;
+	background: var(--k); color: #fff; border: 0; border-left: 5px solid var(--y); border-radius: 10px;
+	padding: 4px 18px; margin: 0 0 20px; max-width: 980px; box-shadow: none;
+	position: sticky; top: 42px; z-index: 6;
 }
+.wcsui .ttm-notice p { margin: 8px 0; padding: 0; font-size: 14px; color: #fff; }
+.wcsui .ttm-notice.notice-success { border-left-color: var(--ok); }
+.wcsui .ttm-notice.notice-error { border-left-color: var(--bad); }
+.wcsui .ttm-notice.notice-info { border-left-color: var(--y); }
 
-.ttm-wrap .ttm-actions .button {
-	margin-right: 8px;
+/* ---- Форма ---- */
+.wcsui .wcsui-row__title { display: block; }
+.wcsui .ttm-row-sub { padding-left: 46px; background: var(--y-soft); }
+.wcsui-switch input:disabled + .wcsui-switch__track { opacity: .5; cursor: not-allowed; }
+.wcsui .ttm-taxonomy-select,
+.wcsui .wcsui-row__control .select2-container,
+.wcsui .wcsui-row__control .selectWoo-container {
+	width: 420px !important;
+	max-width: 100%;
 }
+.wcsui .select2-container .select2-selection--single { height: 38px; border: 1px solid #d3d3cb; border-radius: 8px; }
+.wcsui .select2-container .select2-selection--single .select2-selection__rendered { line-height: 36px; padding-left: 12px; color: var(--k); }
+.wcsui .select2-container .select2-selection--single .select2-selection__arrow { height: 36px; }
+.wcsui .select2-container--focus .select2-selection--single,
+.wcsui .select2-container--open .select2-selection--single { border-color: var(--k); box-shadow: 0 0 0 3px rgba(255, 240, 74, .7); }
 
-.ttm-wrap .ttm-actions #ttm-save {
-	margin-right: 12px;
-}
+/* Кнопки в липкой панели */
+.wcsui .ttm-actions { flex-wrap: wrap; justify-content: flex-end; }
+.wcsui .ttm-actions .wcsui-btn--ghost:disabled { opacity: .35; }
 
-.ttm-wrap .ttm-save-hint {
-	margin-top: 0;
-	max-width: 900px;
-}
-
-.ttm-notice {
-	margin: 1em 0;
-	padding: 0.5em 1em;
-}
-
-.ttm-notice.notice-success {
-	border-left: 4px solid #00a32a;
-	background: #edfaef;
-}
-
-.ttm-notice.notice-error {
-	border-left: 4px solid #d63638;
-	background: #fcf0f1;
-}
-
-.ttm-notice.notice-info {
-	border-left: 4px solid #2271b1;
-	background: #f0f6fc;
-}
-
-.ttm-panel {
-	margin-top: 2em;
-	padding: 1em 1.25em;
-	background: #fff;
-	border: 1px solid #c3c4c7;
-	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
-}
-
-.ttm-summary .ttm-stats,
-.ttm-report .ttm-stats {
-	margin: 0.5em 0 1em 1.5em;
-	list-style: disc;
-}
-
-.ttm-summary .ttm-stats li,
-.ttm-report .ttm-stats li {
-	margin: 0.35em 0;
-}
-
-.ttm-table-wrap {
-	max-height: 420px;
-	overflow: auto;
-	margin-top: 1em;
-}
-
-.ttm-preview-table th,
-.ttm-preview-table td {
-	vertical-align: top;
-}
-
-.ttm-progress {
-	margin: 1.5em 0;
-	max-width: 600px;
-}
-
-.ttm-progress-bar {
-	height: 24px;
-	background: #f0f0f1;
-	border-radius: 3px;
-	overflow: hidden;
-}
-
-.ttm-progress-fill {
-	height: 100%;
-	background: #2271b1;
-	transition: width 0.25s ease;
-}
-
-.ttm-progress-text {
-	margin-top: 0.5em;
-	font-weight: 600;
-}
-
-.ttm-report code {
-	word-break: break-all;
-}
-
-.ttm-attribute-cleanup {
-	border-left: 4px solid #d63638;
-}
-
-.ttm-attribute-cleanup h2 {
-	margin-top: 0;
-}
-
-.ttm-cleanup-actions .button {
-	margin-right: 8px;
-	margin-bottom: 8px;
-}
-
-.ttm-cleanup-progress {
-	margin-top: 1.25em;
-	padding: 1em;
-	background: #f6f7f7;
-	border: 1px solid #c3c4c7;
-	border-radius: 3px;
-}
-
-.ttm-cleanup-progress .ttm-cleanup-title {
-	margin: 0 0 0.35em;
-}
-
-.ttm-cleanup-progress .ttm-cleanup-status {
-	margin: 0 0 0.75em;
-	color: #1d2327;
-}
-
-.ttm-cleanup-progress .ttm-cleanup-progress-text {
-	margin: 0.5em 0 0;
-	font-weight: 600;
-}
-
-.ttm-cleanup-progress-fill.ttm-progress-indeterminate {
+/* ---- Прогресс ---- */
+.wcsui .ttm-progress-bar { height: 14px; background: #ecece6; border-radius: 99px; overflow: hidden; }
+.wcsui .ttm-progress-fill { height: 100%; background: var(--k); border-radius: 99px; transition: width .25s ease; }
+.wcsui .ttm-progress-text { margin: 10px 0 0; font-weight: 700; }
+.wcsui .ttm-cleanup-progress-fill.ttm-progress-indeterminate {
 	width: 40% !important;
 	animation: ttm-indeterminate 1.2s ease-in-out infinite;
 }
-
 @keyframes ttm-indeterminate {
 	0% { margin-left: 0; }
 	50% { margin-left: 60%; }
 	100% { margin-left: 0; }
 }
 
-.ttm-cleanup-report {
-	margin-top: 1.25em;
-	padding: 1em 1.25em;
-	background: #edfaef;
-	border: 1px solid #00a32a;
-	border-radius: 3px;
-}
+/* ---- Предпросмотр и отчёт ---- */
+.wcsui .ttm-summary { padding: 14px 22px 4px; }
+.wcsui .ttm-stats { margin: 0 0 10px 18px; list-style: disc; }
+.wcsui .ttm-stats li { margin: 4px 0; }
+.wcsui .ttm-table-wrap { max-height: 420px; overflow: auto; border-top: 1px solid var(--line); }
+.wcsui .ttm-preview-table thead th { position: sticky; top: 0; }
+.wcsui .ttm-report code { word-break: break-all; }
 
-.ttm-cleanup-report h3 {
-	margin: 0 0 0.5em;
-	color: #00a32a;
-}
+/* ---- Очистка ---- */
+.wcsui .ttm-cleanup-progress { margin: 0; padding: 16px 22px; border-top: 1px solid var(--line); background: #fafaf7; }
+.wcsui .ttm-cleanup-progress .ttm-cleanup-title { margin: 0 0 4px; }
+.wcsui .ttm-cleanup-progress .ttm-cleanup-status { margin: 0 0 10px; }
+.wcsui .ttm-cleanup-report { margin: 0; padding: 16px 22px; border-top: 1px solid var(--line); border-left: 5px solid var(--ok); background: #f2fbf6; }
+.wcsui .ttm-cleanup-report h3 { margin: 0 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--k); }
+.wcsui .ttm-cleanup-report.is-error { border-left-color: var(--bad); background: #fdf1f1; }
 
-.ttm-cleanup-report .ttm-stats {
-	margin: 0.5em 0 0 1.25em;
-	list-style: disc;
-}
-
-.ttm-cleanup-report.is-error {
-	background: #fcf0f1;
-	border-color: #d63638;
-}
-
-.ttm-cleanup-report.is-error h3 {
-	color: #d63638;
-}
-
-.ttm-taxonomy-select,
-.ttm-wrap .select2-container,
-.ttm-wrap .selectWoo-container {
-	width: 560px !important;
-	max-width: 100%;
+@media (max-width: 900px) {
+	.wcsui .ttm-row-sub { padding-left: 22px; }
+	.wcsui .ttm-actions { justify-content: flex-start; }
+	.wcsui .ttm-taxonomy-select,
+	.wcsui .wcsui-row__control .select2-container { width: 100% !important; }
+	.wcsui .wcsui-row__control { width: 100%; }
 }

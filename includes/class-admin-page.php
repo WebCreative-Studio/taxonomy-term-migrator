@@ -185,10 +185,30 @@ class TTM_Admin_Page {
 		}
 
 		wp_enqueue_style(
-			'ttm-admin',
-			TTM_PLUGIN_URL . 'assets/admin.css',
+			'ttm-wcsui',
+			TTM_PLUGIN_URL . 'assets/admin/wcs-admin.css',
 			array(),
 			TTM_VERSION
+		);
+
+		wp_enqueue_style(
+			'ttm-admin',
+			TTM_PLUGIN_URL . 'assets/admin.css',
+			array( 'ttm-wcsui' ),
+			TTM_VERSION
+		);
+
+		wp_enqueue_script(
+			'ttm-wcsui',
+			TTM_PLUGIN_URL . 'assets/admin/wcs-admin.js',
+			array(),
+			TTM_VERSION,
+			true
+		);
+		wp_add_inline_script(
+			'ttm-wcsui',
+			'window.wcsuiData = ' . wp_json_encode( array( 'start' => $this->migrator->is_migration_running() ? 'migrate' : 'overview' ) ) . ';',
+			'before'
 		);
 
 		$script_dependencies = array( 'jquery' );
